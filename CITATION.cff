@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this research note and reproducibility package."
+title: "A symmetric four-class counterexample to two calibration implications"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/nominal-calibration-four-class-counterexample"
+abstract: "We refute the full and partial conditional exceedance probability calibration to threshold calibration implications conjectured in Resin, Yang and Gneiting (2026), Figure 4 and p.19. An exchangeable four-class forecast with a continuous Dirichlet law satisfies conditional exceedance calibration under all 24 permutations but fails threshold calibration under every permutation. Explicit rational polynomials and exact symbolic integral certificates establish the claim. No global priority, empirical performance, or peer-review claim."

@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{A symmetric four-class counterexample to two calibration implications}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Resin, Yang and Gneiting (2026), Fig.~4 and p.~19, conjecture that full conditional (non) exceedance probability calibration implies full threshold calibration, and that the corresponding partial implication holds for nominal outcomes. A November 2026 research note explicitly leaves both implications open for four or more classes with uncountable forecast families. We give a single four-class counterexample to both: an exchangeable, continuously distributed forecast satisfies conditional exceedance calibration under every class ordering, yet fails threshold calibration under every ordering. The conditional outcome probabilities are strictly positive. Explicit polynomial identities, checked by exact symbolic arithmetic, establish the result. This is an internally checked, computer-assisted counterexample, not a certified priority or empirical performance claim.
+\end{abstract}
+\section{Definitions and claim}
+Let $P=(P_1,\ldots,P_4)$ be a random predictive probability vector, and let $Y$ be the verifying class, with conditional probabilities $Q_i(P)=\Prob(Y=i\mid P)$. Fix an ordering of the four labels, initially the identity, and put $s_i=\sum_{j\le i}P_j$, $s_0=0$. With an independent uniform $U$ on $[0,1]$, the randomized probability integral transform (PIT) is $Z=s_{Y-1}+UP_Y$. For $z\in(0,1)$, the lower forecast quantile is the position $K_z=\min\{i:s_i\ge z\}$.
+Following Definition 2.6 of \cite{ryg}, conditional (non) exceedance probability calibration (CC) means $\Prob(Z\le z\mid K_z)=z$ almost surely for each $z\in(0,1)$. Threshold calibration (TC) means $\Prob(Y\le i\mid s_i)=s_i$ almost surely for every threshold position $i$. A full property holds for all permutations of the classes; a partial property holds for at least one permutation (Definition 3.10). These are population properties, not empirical tests.
+\begin{theorem}
+There exists a four-class joint law with $P$ uniform on the open probability simplex and $Q_i(P)\ge P_i/2>0$ for every class, such that CC holds under all 24 orderings, whereas TC holds under none. Thus both conjectured implications fCC $\Rightarrow$ fTC and pCC $\Rightarrow$ pTC in \cite{ryg} are false.
+\end{theorem}
+\section{Polynomial construction}
+Write $P=(a,b,c,d)$, with uniform simplex law, i.e.\ Dirichlet$(1,1,1,1)$. In coordinates $(a,b,c)$, $d=1-a-b-c$, the density is $6$. Let $e_k$ be the elementary symmetric polynomial of degree $k$ in $P$ and $S_j=\sum_i P_i^j$. Define
+\[
+ R_i(P)=abcd\sum_{j,A,B,C} k_{jABC}
+ (4P_i^j-S_j)e_2^A e_3^B e_4^C.
+\]
+All nonzero integer coefficients $k_{jABC}$ are in Table~\ref{tab:coeff}. Set $Q_i=P_i+\epsilon R_i$ with $\epsilon=175/5639517$.
+\begin{table}[h!]
+\centering
+\caption{Exact residual coefficients. Unlisted coefficients are zero.}
+\label{tab:coeff}
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+$j$&$A$&$B$&$C$&$k_{jABC}$&$j$&$A$&$B$&$C$&$k_{jABC}$\\
+\midrule
+1&0&0&0&$-401877$&1&2&0&0&$-2804696$\\
+2&0&0&0&$216074$&2&0&1&0&$15384136$\\
+1&1&0&0&$3106353$&1&1&1&0&$3073408$\\
+3&0&0&0&$185803$&2&0&0&1&$-139958784$\\
+1&0&1&0&$-11104661$&1&0&2&0&$11401984$\\
+2&1&0&0&$-2652632$&1&1&0&1&$3283456$\\
+1&0&0&1&$69955912$&2&1&1&0&$7096320$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Each $R_i$ is divisible by $P_i$, and $\sum_i R_i=0$ by construction. Homogenize $R_1/a$ to degree 10: replace each monomial of degree $m$ by that monomial times $(a+b+c+d)^{10-m}$. This preserves the polynomial on the simplex. For any resulting coefficient $h_\nu$ at multi-index $\nu$ with $|\nu|=10$, define its normalized coefficient as $h_\nu/\binom{10}{\nu}$. The multinomially weighted monomials are nonnegative and sum to one, so the absolute polynomial value is bounded by the maximum absolute normalized coefficient. Exact calculation in \texttt{verify.py} gives
+\[
+ \max_\nu |h_\nu|/\binom{10}{\nu}=5639517/350.
+\]
+By symmetry the bound applies to $R_i/P_i$ for all $i$, so $Q_i\ge P_i/2$ and $\sum Q_i=1$. Alternatively $|R_i|\le3P_i\sum|k_{jABC}|$ proves validity for $\epsilon=1/(8\sum|k_{jABC}|)$, which also gives a nonzero counterexample. The joint law is invariant under simultaneous permutation of the coordinates and class labels.
+\section{Three exact polynomial integrals}
+For $z\in(0,1)$ define
+\begin{align*}
+ A(z)&=\int_0^{1-z}\int_0^{1-z-b}
+ R_1(z,b,c,1-z-b-c)\,dc\,db,\\
+ M(z)&=\int_0^z\int_{z-a}^{1-a}\int_0^{1-a-b}
+ \left(R_1(P)+\frac{z-a}{b}R_2(P)\right)\,dc\,db\,da,\\
+ T(z)&=\int_0^z\int_0^{1-z}
+ (R_1+R_2)(a,z-a,c,1-z-c)\,dc\,da .
+\end{align*}
+In $M$ the argument $P$ is $(a,b,c,1-a-b-c)$. Because $b$ divides $R_2$, the integrand is polynomial. The certificate establishes, identically as polynomials,
+\begin{align}
+ A(z)&=0,\qquad M(z)=0,\label{eq:zero}\\
+ T(z)&=\frac{2112}{35}z^4(1-z)^4(2z-1)
+ (34z^4-68z^3+46z^2-12z+1).\label{eq:pair}
+\end{align}
+For a monomial $a^i b^j c^k d^\ell$ its contribution to $A$ is
+\[
+ z^i(1-z)^{j+k+\ell+2}
+ \frac{j!k!\ell!}{(j+k+\ell+2)!}.
+\]
+Its contribution to $T$ is
+\[
+ z^{i+j+1}(1-z)^{k+\ell+1}
+ \frac{i!j!}{(i+j+1)!}\frac{k!\ell!}{(k+\ell+1)!}.
+\]
+For $M$, substitute $a=zu$, $b=z(1-u)+(1-z)v$, $c=(1-z)(1-v)w$, $d=(1-z)(1-v)(1-w)$, with $u,v,w$ in $[0,1]$. The Jacobian is $z(1-z)^2(1-v)$. For the first term integrate the monomial after substitution; for the second term first divide by $b$ and multiply by $z(1-u)$. Binomial expansion and $\int_0^1 t^r(1-t)^s\,dt=r!s!/(r+s+1)!$ give rational polynomial coefficients. The executable certificate evaluates these formulas and verifies \eqref{eq:zero}--\eqref{eq:pair} exactly. Independent expanded-polynomial integration after substitution checks all three integrals at $z=1/4,2/5$.
+\section{Proof}
+\begin{proof}
+Conditional on $P$, for $K_z=i$ the conditional PIT distribution differs from the uniform CDF by
+\[
+ \Prob(Z\le z\mid P)-z
+ =\epsilon\left(\sum_{j<i}R_j(P)
+        +\frac{z-s_{i-1}}{P_i}R_i(P)\right).
+\]
+For each fixed $z$, equality with any cumulative probability has probability zero. Thus CC is equivalent to vanishing expected residual on each of the four quantile-position events.
+For $i=1$, $K_z=1$ is the event $a>z$, and the expected residual is proportional to $\int_z^1 z A(a)/a\,da$, zero by \eqref{eq:zero}. For $i=2$, the event $a<z<a+b$ is exactly the integration domain of $M(z)$, also giving zero. Reversal of the four labels reverses the PIT by replacing the independent uniform variable by $1-U$. It interchanges positions $1,4$ and $2,3$ at complementary levels $z,1-z$ and negates the PIT CDF error. The exchangeable joint law therefore makes the residual zero for positions 3 and 4. This proves CC for the identity ordering, and permutation invariance proves it for all orderings.
+By contrast, TC at position 2 requires the conditional mean of $R_1+R_2$ given $a+b=z$ to vanish almost everywhere. Given this sum, the slice is uniform on the rectangle $0<a<z$, $0<c<1-z$. The difference between the actual and forecast event probability is
+\[
+ \Prob(Y\in\{1,2\}\mid a+b=z)-z
+ =\frac{\epsilon T(z)}{z(1-z)}.
+\]
+At $z=1/4$ this is $1155/3422142464$, strictly positive. The expression is continuous in the open interval, so it is nonzero on an interval of positive probability, not just at a probability-zero conditioning value. TC fails. By exchangeability it fails under every ordering, refuting both implications.
+\end{proof}
+\section{Prior work and scope}
+The antecedent calibration hierarchy is developed in Gneiting and Resin \cite{gr}. The explicit conjectures are on p.~19 of \cite{ryg}, following Example 3.17, and marked by hook arrows in Fig.~4. A recent research note \cite{ep} studies related continuous, ordered and nominal cases; its Nov.\ 15, 2026 release explicitly leaves the two nominal implications open for four or more classes with uncountable forecast families. We credit those earlier results. Our construction satisfies CC for every permutation and fails TC for every permutation of the same joint law.
+The coefficients were obtained by rational linear algebra: form a symmetric-polynomial residual basis, impose the two zero-integral identities coefficient by coefficient, and choose a nullspace vector with a nonzero pair-slice polynomial. The proof certificate does not depend on the discovery search or any floating-point optimizer. It uses SymPy to expand exact rational polynomials; this is computer-assisted verification, not proof-assistant formalization.
+The original arXiv PDF and subsequent note's public summary were checked. A bounded search did not locate the same resolution; this is not exhaustive priority verification. The example is a population counterexample. Its error at $z=1/4$ is small but strictly nonzero; no material operational effect size, largest possible error, sample power or real precipitation model performance is asserted. For agricultural forecasts of categories of concurrent rainfall and temperature hazards, the result motivates separate diagnostics for class-aggregated events even when randomized PIT checks across orderings are satisfactory.
+\paragraph{Attribution and rights.}
+Jingkun Zhang is the accountable human author. ChatGPT assisted literature screening, mathematical construction, symbolic verification and manuscript drafting. AI systems are not scholarly authors. Original scholarly text is CC BY 4.0; original code is MIT, to the extent of rights held. No external peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{ryg} J. Resin, L. Yang and T. Gneiting (2026). Hierarchies of calibration: Classification meets regression. \href{https://arxiv.org/abs/2606.03245}{arXiv:2606.03245v1}, Defs.~2.6, 3.10, Fig.~4 and p.~19.
+\bibitem{ep} Anonymous (2026). Quantile and threshold calibration separate even for Gaussian forecasts. Evidence Press, v0.1.0-candidate, Nov.~15. \href{https://doi.org/10.5281/zenodo.24259222}{doi:10.5281/zenodo.24259222}. Public release summary, especially limitations and next projects.
+\bibitem{gr} T. Gneiting and J. Resin (2023). Regression diagnostics meets forecast evaluation: Conditional calibration, reliability diagrams, and coefficient of determination. Electronic Journal of Statistics, 17, 3226--3286. \href{https://doi.org/10.1214/23-EJS2180}{doi:10.1214/23-EJS2180}.
+\end{thebibliography}
+\end{document}

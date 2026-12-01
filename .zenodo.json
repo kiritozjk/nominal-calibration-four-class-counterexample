@@ -1,0 +1,23 @@
+{
+  "title": "A symmetric four-class counterexample to two calibration implications",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>We refute the full and partial conditional exceedance probability calibration to threshold calibration implications conjectured in Resin, Yang and Gneiting (2026), Figure 4 and p.19. An exchangeable four-class forecast with a continuous Dirichlet law satisfies conditional exceedance calibration under all 24 permutations but fails threshold calibration under every permutation. Explicit rational polynomials and exact symbolic integral certificates establish the claim. No global priority, empirical performance, or peer-review claim.</p><p>ChatGPT assisted research, mathematical construction, symbolic verification and writing. AI systems are not scholarly authors. Original text CC BY 4.0, original code MIT, to the extent rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "forecast calibration",
+    "categorical forecasts",
+    "PIT",
+    "threshold calibration",
+    "counterexamples"
+  ]
+}

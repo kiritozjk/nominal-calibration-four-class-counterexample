@@ -1,0 +1,9 @@
+sum-zero and divisibility: PASS
+coefficient L1 norm 270626096 epsilon 1/2165008768
+classwise and middle CC polynomial identities: PASS
+pair slice polynomial: 2112*z**4*(z - 1)**4*(2*z - 1)*(34*z**4 - 68*z**3 + 46*z**2 - 12*z + 1)/35
+exact independent integration at 1/4 and 2/5: PASS
+conditional pair probability error at 1/4: 891/177357518274560
+Bernstein degree 10 coefficient bound 5639517/350 certified epsilon 175/5639517
+sharper pair probability error at 1/4: 1155/3422142464
+PASS: all permutations CC; no permutation TC by symmetry.
